@@ -2,47 +2,40 @@
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta http-equiv="X-Frame-Options" content="ALLOWALL">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PENTAKSIRAN MURID PRASEKOLAH PINTAR 2026 - Portal Eksekutif</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; overflow-y: auto; height: 100%; }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #F8FAFC;
-            width: 100%;
-            min-height: 100%;
-            overflow-x: hidden;
         }
-        .corporate-border { border-color: #E2E8F0; }
-        .table-header { background-color: #F1F5F9; color: #1E293B; }
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        .corporate-border {
+            border-color: #E2E8F0;
+        }
+        .table-header {
+            background-color: #F1F5F9;
+            color: #1E293B;
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: #F8FAFC; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; }
-        header { position: sticky; top: 0; z-index: 40; width: 100%; }
-        #toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 9999; max-width: calc(100vw - 2rem); }
-        @media (max-width: 640px) {
-            header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
-            main { padding-left: 1rem !important; padding-right: 1rem !important; }
-        }
         @media print {
             .no-print { display: none !important; }
             .print-full { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; }
             body { background-color: white !important; color: black !important; }
+            .print-card-break { page-break-inside: avoid; }
         }
-        .print-card-break { page-break-inside: avoid; }
     </style>
 </head>
-<body class="text-slate-950 flex flex-col" style="min-height:100vh">
+<body class="text-slate-950 min-h-screen flex flex-col">
     <!-- Toast notifications -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none no-print"></div>
 
-    <header class="bg-[#0B1528] text-white shadow-xl border-b border-slate-800 no-print" style="position:sticky;top:0;z-index:40">
+    <header class="bg-[#0B1528] text-white shadow-xl sticky top-0 z-40 border-b border-slate-800 no-print">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between py-5 gap-4">
                 <div class="flex items-center gap-4">
@@ -74,16 +67,17 @@
                         <i data-lucide="award" class="w-4 h-4 mr-1.5"></i>Transkrip Murid
                     </button>
                     <button onclick="switchTab('senarai')" id="tab-senarai" class="nav-tab flex items-center justify-center px-4 py-2.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-all text-slate-300 hover:text-white hover:bg-slate-800/50">
-                        <i data-lucide="archive" class="w-4 h-4 mr-1.5"></i>Arkib Pangkalan Data (<span id="log-count-badge">0</span>)
+                        <i data-lucide="archive" class="w-4 h-4 mr-1.5"></i>Arkib Pangkalan Data (<span id="log-count-badge">3</span>)
                     </button>
-
+                    <button onclick="switchTab('sop')" id="tab-sop" class="nav-tab flex items-center justify-center px-4 py-2.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-all text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 border border-transparent">
+                        <i data-lucide="cloud" class="w-4 h-4 mr-1.5"></i>SOP GDrive Setup
+                    </button>
                 </nav>
             </div>
         </div>
     </header>
 
     <main class="flex-grow max-w-7xl mx-auto px-6 lg:px-8 py-8 w-full print-full">
-        <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section id="content-dashboard" class="tab-content space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5 no-print">
                 <div>
@@ -93,8 +87,11 @@
                     <p class="text-xs text-slate-500 font-semibold">Metrik prestasi kumulatif dikira mengikut standard Analisis Tahap Penguasaan Murid Prasekolah.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openCSVExportModal()" class="flex items-center px-4 py-2.5 bg-[#0B1528] hover:bg-[#1E293B] text-white text-xs font-semibold rounded-xl transition-all shadow-md">
-                        <i data-lucide="download" class="w-4 h-4 mr-2 text-sky-400"></i>Eksport Data (CSV)
+                    <a href="https://drive.google.com/drive/folders/1wZf3M_Lpio100b1BW8M3MYDdiLXTL2Rp?usp=sharing" target="_blank" class="flex items-center px-4 py-2.5 bg-[#0B1528] hover:bg-[#1E293B] text-white text-xs font-semibold rounded-xl transition-all shadow-md">
+                        <i data-lucide="folder" class="w-4 h-4 mr-2 text-sky-400"></i>Paut Fail Evidens (GDrive)
+                    </a>
+                    <button onclick="openCSVExportModal()" class="flex items-center px-4 py-2.5 bg-white hover:bg-slate-50 text-[#0B1528] text-xs font-semibold rounded-xl transition-all shadow-sm border border-slate-200">
+                        <i data-lucide="download" class="w-4 h-4 mr-2 text-blue-600"></i>Eksport Data (CSV)
                     </button>
                     <button onclick="openPrintWizard('dashboard')" class="flex items-center px-4 py-2.5 bg-white hover:bg-slate-50 text-[#0B1528] text-xs font-semibold rounded-xl transition-all shadow-sm border border-slate-200">
                         <i data-lucide="printer" class="w-4 h-4 mr-2 text-blue-600"></i>Cetak Laporan Am
@@ -113,13 +110,13 @@
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
                     <div>
                         <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jumlah Rekod Pentaksiran</p>
-                        <p id="stat-total-rekod" class="text-3xl font-black text-[#0B1528] mt-1">0</p>
+                        <p id="stat-total-rekod" class="text-3xl font-black text-[#0B1528] mt-1">3</p>
                     </div>
                     <div class="p-3 bg-slate-50 text-slate-600 rounded-xl border border-slate-200"><i data-lucide="database" class="w-5 h-5"></i></div>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
                     <div>
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status Integrasi GSheets</p>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status Integrasi GDrive</p>
                         <p id="stat-connection" class="text-xs font-bold text-slate-700 mt-2 bg-slate-100 px-2.5 py-1 rounded border border-slate-200 inline-block">Sedia Dimuat naik</p>
                     </div>
                     <div class="p-3 bg-slate-50 text-slate-600 rounded-xl border border-slate-200"><i data-lucide="cloud" class="w-5 h-5"></i></div>
@@ -144,11 +141,11 @@
                     <div class="w-full mt-6 grid grid-cols-2 gap-3 text-center">
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
                             <p class="text-[10px] text-slate-400 font-bold uppercase">Purata TP Kelas</p>
-                            <p id="dash-average-tp" class="text-xl font-bold text-[#0B1528]">0</p>
+                            <p id="dash-average-tp" class="text-xl font-bold text-[#0B1528]">2.3</p>
                         </div>
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
                             <p class="text-[10px] text-slate-400 font-bold uppercase">Komponen Dinilai</p>
-                            <p id="dash-total-rekod-sub" class="text-xl font-bold text-[#0B1528]">0</p>
+                            <p id="dash-total-rekod-sub" class="text-xl font-bold text-[#0B1528]">3</p>
                         </div>
                     </div>
                 </div>
@@ -173,7 +170,6 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 2: BORANG PENILAIAN ==================== -->
         <section id="content-penilaian" class="tab-content hidden max-w-4xl mx-auto space-y-6 no-print">
             <div class="bg-[#0B1528] text-white rounded-xl p-5 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
@@ -181,19 +177,21 @@
                         <i data-lucide="cloud-lightning" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-white">Saluran Google Sheets Aktif</h3>
-                        <p class="text-[11px] text-slate-300">Penyimpanan diintegrasikan terus kepada hamparan data awan secara automatik.</p>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-white">Saluran Pengehosan Cloud Aktif</h3>
+                        <p class="text-[11px] text-slate-300">Penyimpanan diintegrasikan terus kepada Folder ID: <span class="font-bold text-amber-300">1wZf3M_Lpio100b1BW...</span></p>
                     </div>
                 </div>
-                <button onclick="switchTab('sop')" class="hidden px-3.5 py-1.5 bg-sky-400/20 text-sky-300 hover:bg-sky-400/30 rounded-lg border border-sky-400/30 text-xs font-bold whitespace-nowrap">
-                    Buka Manual GSheets
+                <button onclick="switchTab('sop')" class="px-3.5 py-1.5 bg-sky-400/20 text-sky-300 hover:bg-sky-400/30 rounded-lg border border-sky-400/30 text-xs font-bold whitespace-nowrap">
+                    Buka Manual SOP Integrasi
                 </button>
             </div>
+
             <div>
                 <h2 class="text-lg font-bold text-[#0B1528] uppercase tracking-tight">Kemasukan Pentaksiran Baru</h2>
                 <p class="text-xs text-slate-500 font-semibold">Lengkapkan butiran penguasaan komponen di bawah mengikut rekod bertulis atau digital.</p>
             </div>
-            <form id="pentaksiranForm" onsubmit="event.preventDefault();" class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-sm">
+
+            <form id="pentaksiranForm" class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-sm">
                 <div id="form-alert-message"></div>
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Nama Penuh Murid Prasekolah <span class="text-rose-600">*</span></label>
@@ -222,6 +220,7 @@
                         </select>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-5 rounded-lg border border-slate-200">
                     <div>
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Tarikh Pentaksiran <span class="text-rose-600">*</span></label>
@@ -229,31 +228,27 @@
                         <p class="mt-2 text-[10px] text-slate-500 font-semibold">Hari dikesan: <span id="form-day-label" class="font-bold text-[#0B1528] bg-white border px-2 py-0.5 rounded shadow-xs">-</span></p>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Muat Naik Fail Bukti (Gambar / Video / Audio)</label>
-                        <div class="relative border border-dashed border-slate-300 rounded-lg p-3 bg-white flex flex-col items-center justify-center hover:bg-slate-50 cursor-pointer min-h-[90px]">
-                            <input type="file" id="form-file-input" accept="image/*,video/*,audio/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Pilih Fail Evidens / Gambar</label>
+                        <div class="relative border border-dashed border-slate-300 rounded-lg p-3 bg-white flex flex-col items-center justify-center hover:bg-slate-50 cursor-pointer">
+                            <input type="file" id="form-file-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
                             <span id="form-file-label" class="text-xs text-slate-500 font-semibold pointer-events-none text-center">
-                                <i data-lucide="upload-cloud" class="w-5 h-5 mx-auto mb-1 text-blue-600"></i>Klik untuk memilih fail bukti
+                                <i data-lucide="image" class="w-4 h-4 mx-auto mb-1 text-blue-600"></i>Klik untuk menetapkan fail lokal
                             </span>
-                            <!-- Previews based on file type -->
-                            <img id="image-upload-preview" class="hidden mt-2 max-h-16 rounded border shadow-sm" />
-                            <video id="video-upload-preview" controls class="hidden mt-2 max-h-24 w-full rounded border shadow-sm"></video>
-                            <audio id="audio-upload-preview" controls class="hidden mt-2 w-full max-w-[200px]"></audio>
+                            <img id="image-upload-preview" class="hidden mt-2 max-h-16 rounded border" />
                         </div>
-                        <p class="mt-1 text-[9px] text-slate-400 font-semibold">Sokongan: Gambar, Video, Audio MP3 (Maksimum 5MB disyorkan)</p>
                     </div>
                 </div>
+
                 <div id="dynamic-inputs-container" class="hidden border-t border-slate-200 pt-6 space-y-6"></div>
+
                 <div class="pt-4">
-                    <button type="button" id="form-submit-btn" onclick="handleSavePenilaian()" class="w-full bg-[#0B1528] hover:bg-[#1E293B] text-white font-bold text-xs py-3.5 rounded-lg shadow transition-all uppercase tracking-wider flex items-center justify-center gap-2">
-                        <i data-lucide="save" class="w-4 h-4"></i>
-                        <span>Sahkan & Simpan Pentaksiran</span>
+                    <button type="button" onclick="handleSavePenilaian()" class="w-full bg-[#0B1528] hover:bg-[#1E293B] text-white font-bold text-xs py-3.5 rounded-lg shadow transition-all uppercase tracking-wider">
+                        Sahkan & Simpan Pentaksiran
                     </button>
                 </div>
             </form>
         </section>
 
-        <!-- ==================== TAB 3: PELAPORAN TRANSKRIP ==================== -->
         <section id="content-pelaporan" class="tab-content hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5 no-print">
                 <div>
@@ -264,17 +259,20 @@
                     <i data-lucide="printer" class="w-4 h-4 mr-1.5"></i>Cetak Laporan Rasmi (PDF)
                 </button>
             </div>
+
             <div class="bg-white p-4.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4 no-print">
                 <span class="text-xs font-bold uppercase text-slate-500 whitespace-nowrap">Nama Murid Prasekolah:</span>
                 <select id="report-student-select" onchange="renderIndividualCertificate()" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold rounded-lg p-3 outline-none cursor-pointer focus:ring-1 focus:ring-blue-600"></select>
             </div>
+
             <div id="certificate-print-area" class="bg-white rounded-xl border border-slate-300 shadow-sm p-10 sm:p-14 max-w-4xl mx-auto relative overflow-hidden">
                 <div class="absolute inset-4 border border-slate-200 pointer-events-none rounded"></div>
                 <div class="relative z-10 space-y-8">
                     <div class="text-center space-y-2 pb-6 border-b border-slate-300">
                         <h3 class="text-xl font-extrabold tracking-tight text-[#0B1528] uppercase">LAPORAN PRESTASI PRASEKOLAH RASMI</h3>
-                        <p class="text-[10px] font-black tracking-widest text-slate-500 uppercase">ANALISIS TAHAP PENGUASAAN MURID PRASEKOLAH &bull; INSTITUSI PRASEKOLAH PINTAR</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-black tracking-widest">ANALISIS TAHAP PENGUASAAN MURID PRASEKOLAH &bull; INSTITUSI PRASEKOLAH PINTAR</p>
                     </div>
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50/30 p-5 border border-slate-200 text-xs text-left">
                         <div class="space-y-1">
                             <p class="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Nama Murid Penilai</p>
@@ -285,14 +283,17 @@
                             <p class="text-xs font-bold text-slate-800">Cik Ainie Amanie</p>
                         </div>
                     </div>
+
                     <div>
                         <h4 class="text-[10px] font-bold uppercase tracking-widest text-[#0B1528] text-left mb-4">Purata Tahap Penguasaan Mengikut Subjek</h4>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="cert-scores-grid"></div>
                     </div>
+
                     <div class="space-y-4 text-left">
                         <h4 class="text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b pb-2">Senarai Prestasi Terperinci Mengikut Komponen</h4>
                         <div id="cert-detailed-records" class="divide-y divide-slate-100"></div>
                     </div>
+
                     <div class="grid grid-cols-2 gap-12 text-center pt-10 border-t border-slate-200">
                         <div class="space-y-10">
                             <div class="h-10"></div>
@@ -304,7 +305,7 @@
                         <div class="space-y-10">
                             <div class="h-10"></div>
                             <div class="border-t border-slate-200 pt-2 text-[11px]">
-                                <p class="font-bold text-slate-900">.</p>
+                                <p class="font-bold text-slate-900">.................................</p>
                                 <p class="text-slate-400 text-[10px]">Tandatangan Guru Besar</p>
                             </div>
                         </div>
@@ -313,7 +314,6 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 4: ARKIB PANGKALAN DATA ==================== -->
         <section id="content-senarai" class="tab-content hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -324,6 +324,7 @@
                     <i data-lucide="download" class="w-4 h-4 mr-2 inline"></i>Eksport Pangkalan Data
                 </button>
             </div>
+
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4 no-print">
                 <div class="relative w-full">
                     <input type="text" id="log-search-query" oninput="renderLogTable()" placeholder="Cari nama murid atau kod komponen..." class="w-full bg-slate-50 border border-slate-200 text-xs rounded-lg p-3.5 pl-10 outline-none font-semibold focus:ring-1 focus:ring-blue-600" />
@@ -340,6 +341,7 @@
                     <option value="SE">SE</option>
                 </select>
             </div>
+
             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -363,6 +365,102 @@
             </div>
         </section>
 
+        <section id="content-sop" class="tab-content hidden max-w-4xl mx-auto space-y-8 no-print">
+            <div class="bg-blue-50 border border-blue-200 p-6 rounded-xl space-y-4 text-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-[#0B1528] text-white rounded-lg">
+                        <i data-lucide="info" class="w-5 h-5 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-[#0B1528] uppercase tracking-wider">SOP PENYEDIAAN HUBUNGAN AUTOMATIK DUA LAPISAN FOLDER</h3>
+                        <p class="text-xs text-blue-900">Menyusun fail bukti murid di bawah folder Nama Murid &gt; Bidang secara dinamik.</p>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-600 font-medium">
+                    Gunakan kod Google Apps Script baharu di bawah bagi membolehkan sistem membina struktur <strong>Folder mengikut Nama Murid</strong>, dan seterusnya <strong>Sub-folder mengikut nama Bidang/Mata Pelajaran</strong> di dalam Google Drive peribadi anda secara automatik.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 shadow-sm space-y-6 text-left">
+                <h3 class="font-bold text-xs uppercase tracking-widest text-[#0B1528] border-b pb-3 flex items-center gap-1.5">
+                    <i data-lucide="check-square" class="w-4 h-4"></i>Langkah Pemasangan Google Script Gateway (Multi-Folder):
+                </h3>
+                <ol class="list-decimal pl-5 space-y-4 text-xs leading-relaxed font-semibold text-slate-700">
+                    <li>Buka Google Drive anda, masuk ke dalam folder utama <span class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">Prasekolah Pintar</span>.</li>
+                    <li>Tekan <span class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">New &gt; More &gt; Google Apps Script</span>.</li>
+                    <li>Padam kod draf lalai dan tampalkan kod Google Apps Script dengan kebolehan menyusun struktur folder dinamik berikut:
+                        <div class="mt-2 bg-[#0B1528] text-[#38BDF8] p-4 rounded-lg font-mono text-[10px] overflow-x-auto max-h-[350px] relative">
+                            <pre id="apps-script-code">
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var rootFolderId = "1wZf3M_Lpio100b1BW8M3MYDdiLXTL2Rp";
+    var rootFolder = DriveApp.getFolderById(rootFolderId);
+    var studentName = data.studentName || "Tanpa Nama";
+    var subject = data.subject || "Umum";
+    var contentType = data.contentType;
+    var base64Data = data.base64;
+    var filename = data.filename;
+
+    // 1. Cari atau bina folder Murid
+    var studentFolder;
+    var studentFolders = rootFolder.getFoldersByName(studentName);
+    if (studentFolders.hasNext()) {
+      studentFolder = studentFolders.next();
+    } else {
+      studentFolder = rootFolder.createFolder(studentName);
+    }
+
+    // 2. Cari atau bina subfolder Bidang di dalam folder Murid
+    var subjectFolder;
+    var subjectFolders = studentFolder.getFoldersByName(subject);
+    if (subjectFolders.hasNext()) {
+      subjectFolder = subjectFolders.next();
+    } else {
+      subjectFolder = studentFolder.createFolder(subject);
+    }
+
+    // 3. Simpan fail bukti ke dalam subfolder Bidang
+    var decoded = Utilities.base64Decode(base64Data);
+    var blob = Utilities.newBlob(decoded, contentType, filename);
+    var file = subjectFolder.createFile(blob);
+
+    return ContentService.createTextOutput(JSON.stringify({
+      "status": "SUCCESS",
+      "url": file.getUrl()
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      "status": "ERROR",
+      "message": err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+                            <button onclick="copyScriptCode()" class="absolute top-2 right-2 bg-blue-900 text-white hover:bg-blue-800 px-2 py-1 rounded text-[10px] font-sans">Salin Kod</button>
+                        </div>
+                    </li>
+                    <li>Tekan butang <span class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">Deploy &gt; New Deployment</span>.</li>
+                    <li>Konfigurasi jenis Deployment sebagai <span class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">Web App</span>, tetapkan:
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><strong>Execute as:</strong> Me (Emel Google anda)</li>
+                            <li><strong>Who has access:</strong> Anyone (Sesiapa sahaja)</li>
+                        </ul>
+                    </li>
+                    <li>Sahkan keselamatan dan salin URL Web App yang dijana. Tampalkan URL di bawah untuk pengaktifan automasi.</li>
+                </ol>
+
+                <div class="bg-blue-50/50 p-5 rounded-lg border border-blue-100 space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="link" class="w-4 h-4 text-blue-600"></i>Masukkan URL Google Web App Anda di Sini:
+                    </label>
+                    <div class="flex gap-2">
+                        <input type="text" id="gdrive-api-url" placeholder="Contoh: https://script.google.com/macros/s/.../exec" class="w-full bg-white border border-blue-200 rounded-lg px-3.5 py-2 text-xs font-semibold outline-none focus:ring-1 focus:ring-blue-600" />
+                        <button onclick="saveApiUrl()" class="px-5 py-2.5 bg-[#0B1528] hover:bg-[#1E293B] text-white text-xs font-bold rounded-lg whitespace-nowrap transition-all">Simpan URL Gateway</button>
+                    </div>
+                    <p id="api-status-msg" class="text-[10px] font-bold text-slate-400">Status penyambung: Menjalankan mod draf simulasi folder 1wZf3M_Lpio100b1BW8M3...</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Modal Senarai Murid Mengikut Tahap Penguasaan -->
@@ -389,9 +487,7 @@
     <div id="modal-csv-export" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs no-print">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-200 text-left">
             <div class="p-6 bg-[#0B1528] text-white flex justify-between items-center">
-                <h3 class="text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                    <i data-lucide="download" class="w-4 h-4"></i>Konsol Pengeksportan Data (CSV)
-                </h3>
+                <h3 class="text-xs font-bold uppercase tracking-wider flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Konsol Pengeksportan Data (CSV)</h3>
                 <button onclick="document.getElementById('modal-csv-export').classList.add('hidden')" class="text-slate-400 font-bold text-lg">&times;</button>
             </div>
             <div class="p-6 space-y-4">
@@ -445,40 +541,16 @@
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // ==================== CONFIGURATION CENTRALIZED ====================
-        // Gantikan dengan URL Web App Apps Script anda untuk automasi penyegerakan terus.
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhCISBbhlcaZqlrjimdX7Tc9ABlsP7dcaeikj35ZKCO4YOm9QJc6Wcf5-Z2XvoTV7q/exec";
-
-        // URL CSV Google Sheets untuk bacaan/segerak data (kekal dalam kod).
-        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRL5GhYhVk73pcMDCdRHI_kefwVh9X60hxTN6tNywjDZDUwAO29ijnbW71nfxMvsyASJIKBZLJvmsxv/pub?output=csv";
-
         const STUDENTS = [
-            "Ahmad Madhany Iffat bin Zuhairy Ismail", 
-            "Aryan Mikail bin Mohd Asyraf", 
-            "Ian Ziyad Raikal bin Mohd Hairulizzuan",
-            "Mohammad Ariq Aali bin Mohammad Akmal", 
-            "Muhammad Ayrith Az Zahran bin Muhamad Zulkifli", 
-            "Muhammad Darris Aryyan bin Mohd Hairizad",
-            "Muhammad Firash Amsyar bin Mohd Ihsan", 
-            "Muhammad Haziq bin Zainal Arifin", 
-            "Muhammad Idris bin Muhammad Hafiezal",
-            "Muhammad Suhayyl bin Muhammad Fathi Hakimi", 
-            "Rayyan Mikail bin Muhammad Zainal Arifin", 
-            "Saif Muaz bin Mohd Rashidi",
-            "Shafriel Hail Nadhif bin Shafriel Hafizi", 
-            "Auliya Faaeqah binti Muhammad Azril", 
-            "Nur Afeeya Zhafirah binti Azri",
-            "Nur Aina Medina binti Mohd Hafizi", 
-            "Nur Arissa Irdina binti Mohd Amrul Affendy", 
-            "Nur Ayra Falisha binti Mohd Faizullah",
-            "Nur Qashfi binti Mohd Al Haffiz", 
-            "Nur Syafiqah Putri Balqis binti Mohd Ismail", 
-            "Nur Amna Sofia binti Mohd Nor Rohaimi",
-            "Nurul Mardhiyah binti Nor Faddley", 
-            "Puteri Diana binti Abdullah", 
-            "Putri Nurul Auliya Mardhiah binti Ahmad Hurera",
+            "Ahmad Madhany Iffat bin Zuhairy Ismail", "Aryan Mikail bin Mohd Asyraf", "Ian Ziyad Raikal bin Mohd Hairulizzuan",
+            "Mohammad Ariq Aali bin Mohammad Akmal", "Muhammad Ayrith Az Zahran bin Muhamad Zulkifli", "Muhammad Darris Aryyan bin Mohd Hairizad",
+            "Muhammad Firash Amsyar bin Mohd Ihsan", "Muhammad Haziq bin Zainal Arifin", "Muhammad Idris bin Muhammad Hafiezal",
+            "Muhammad Suhayyl bin Muhammad Fathi Hakimi", "Rayyan Mikail bin Muhammad Zainal Arifin", "Saif Muaz bin Mohd Rashidi",
+            "Shafriel Hail Nadhif bin Shafriel Hafizi", "Auliya Faaeqah binti Muhammad Azril", "Nur Afeeya Zhafirah binti Azri",
+            "Nur Aina Medina binti Mohd Hafizi", "Nur Arissa Irdina binti Mohd Amrul Affendy", "Nur Ayra Falisha binti Mohd Faizullah",
+            "Nur Qashfi binti Mohd Al Haffiz", "Nur Syafiqah Putri Balqis binti Mohd Ismail", "Nur Amna Sofia binti Mohd Nor Rohaimi",
+            "Nurul Mardhiyah binti Nor Faddley", "Puteri Diana binti Abdullah", "Putri Nurul Auliya Mardhiah binti Ahmad Hurera",
             "Raeihah binti Azahari"
         ];
 
@@ -494,6 +566,7 @@
             SE: "Sosioemosi"
         };
 
+        // Pemetaan lengkap komponen pentaksiran yang dikemaskini mengikut senarai KSPK anda
         const COMPONENTS = {
             BM: [
                 { id: 'BM 1.1', type: 'Rekod Anekdot', desc: 'Mendengar dan memberi respons yang betul dalam pelbagai situasi.' },
@@ -548,70 +621,30 @@
                 { id: 'SE 1.5', type: 'Skala Kadar', desc: 'Kebolehan mengurus emosi kendiri secara matang.' },
                 { id: 'SE 2.1', type: 'Skala Kadar', desc: 'Konsep kendiri yang positif / Penyesuaian emosi.' },
                 { id: 'SE 2.2', type: 'Skala Kadar', desc: 'Bekerjasama dengan bersopan.' },
-                { id: 'SE 2.3', type: 'Memahami dan menunjuk penghargaan kepada kepelbagaian masyarakat di Malaysia.' },
+                { id: 'SE 2.3', type: 'Skala Kadar', desc: 'Memahami dan menunjuk penghargaan kepada kepelbagaian masyarakat di Malaysia.' },
                 { id: 'SE 3.1', type: 'Skala Kadar', desc: 'Keyakinan diri yang mantap.' },
                 { id: 'SE 3.2', type: 'Skala Kadar', desc: 'Bekerjasama harmoni mengikut situasi.' },
-                { id: 'SE 3.3', text: 'Sikap hormat terhadap kepelbagaian masyarakat.' },
+                { id: 'SE 3.3', type: 'Skala Kadar', desc: 'Sikap hormat terhadap kepelbagaian masyarakat.' },
                 { id: 'SE 4.2', type: 'Skala Kadar', desc: 'Menghargai warisan kebudayaan kaum-kaum di Malaysia.' },
                 { id: 'SE 4.3', type: 'Skala Kadar', desc: 'Menunjukkan sikap perpaduan.' },
                 { id: 'SE 4.4', type: 'Skala Kadar', desc: 'Menghayati nilai-nilai perpaduan nasional.' }
             ]
         };
 
-        // Rekod Lalai Draf Asal
-        let mockRecords = [
-            { id: '1', studentName: 'Ahmad Madhany Iffat bin Zuhairy Ismail', subject: 'BM', componentId: 'BM 1.1', date: '2026-06-01', day: 'Isnin', evidenceName: '', evidenceType: '', evidenceBase64: '', data: { text: "Murid menunjukkan kelancaran bertutur yang memuaskan." }, eviden: "Murid menunjukkan kelancaran bertutur yang memuaskan.", tp: 3 },
-            { id: '2', studentName: 'Ahmad Madhany Iffat bin Zuhairy Ismail', subject: 'BM', componentId: 'BM 2.1', date: '2026-06-02', day: 'Selasa', evidenceName: '', evidenceType: '', evidenceBase64: '', data: { skala: "Sentiasa" }, eviden: "Skala Kadar: Sentiasa", tp: 2 },
-            { id: '3', studentName: 'Aryan Mikail bin Mohd Asyraf', subject: 'BI', componentId: 'BI 1.1', date: '2026-06-02', day: 'Selasa', evidenceName: '', evidenceType: '', evidenceBase64: '', data: { text: "Able to communicate simple greetings confidently." }, eviden: "Able to communicate simple greetings confidently.", tp: 1}
+        let records = [
+            { id: '1', studentName: 'Ahmad Madhany Iffat bin Zuhairy Ismail', subject: 'BM', componentId: 'BM 1.1', date: '2026-06-01', day: 'Isnin', evidenceName: 'rekod_suara.mp3', evidenceUrl: TARGET_DRIVE_URL, data: { text: "Murid menunjukkan kelancaran bertutur yang memuaskan." }, tp: 3 },
+            { id: '2', studentName: 'Ahmad Madhany Iffat bin Zuhairy Ismail', subject: 'BM', componentId: 'BM 2.1', date: '2026-06-02', day: 'Selasa', evidenceName: 'lembaran_vokal.png', evidenceUrl: TARGET_DRIVE_URL, data: { skala: "Sentiasa" }, tp: 2 },
+            { id: '3', studentName: 'Aryan Mikail bin Mohd Asyraf', subject: 'BI', componentId: 'BI 1.1', date: '2026-06-02', day: 'Selasa', evidenceName: '', evidenceUrl: '', data: { text: "Able to communicate simple greetings confidently." }, tp: 1}
         ];
 
-        let records = [];
         let activeTab = 'dashboard';
         let dashboardBidangFilter = 'ALL';
         let myChart = null;
         let savedApiUrl = localStorage.getItem('gdrive_api_url') || '';
-        let currentPrintTarget = 'dashboard';
-        
         let selectedFileBase64 = '';
         let selectedFileType = '';
         let selectedFileName = '';
-
-        // Perlindungan Quota Storan Berasaskan Block Try-Catch
-        function saveToLocalStorage() {
-            try {
-                localStorage.setItem('rekod_pentaksiran_kspk', JSON.stringify(records));
-                safeSetText('log-count-badge', records.length);
-            } catch (e) {
-                console.warn("Had storan pelayar hampir penuh! Membuang fail base64 lama untuk penjimatan ruang...", e);
-                // Buang fail media base64 yang berat daripada rekod-rekod lama bagi membebaskan ruang simpanan
-                records.forEach(r => {
-                    r.evidenceBase64 = ""; 
-                });
-                try {
-                    localStorage.setItem('rekod_pentaksiran_kspk', JSON.stringify(records));
-                    safeSetText('log-count-badge', records.length);
-                    showToast('Storan tempatan hampir penuh! Rekod teks berjaya disimpan tetapi fail media lama diringkaskan.', 'success');
-                } catch (innerErr) {
-                    showToast('Had storan pelayar penuh secara kritikal!', 'error');
-                }
-            }
-        }
-
-        function loadFromLocalStorage() {
-            const data = localStorage.getItem('rekod_pentaksiran_kspk');
-            if (data) {
-                try {
-                    records = JSON.parse(data);
-                } catch (e) {
-                    console.error("Gagal parse data dari localStorage. Menggunakan data draf.", e);
-                    records = [...mockRecords];
-                }
-            } else {
-                records = [...mockRecords];
-                saveToLocalStorage();
-            }
-            safeSetText('log-count-badge', records.length);
-        }
+        let currentPrintTarget = 'dashboard';
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -622,14 +655,11 @@
             }`;
             const icon = type === 'success' ? 'check-circle' : 'alert-circle';
             toast.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 shrink-0"></i><span>${message}</span>`;
-            
             container.appendChild(toast);
             lucide.createIcons();
-            
             setTimeout(() => {
                 toast.classList.remove('translate-x-full');
             }, 10);
-            
             setTimeout(() => {
                 toast.classList.add('translate-x-full');
                 toast.addEventListener('transitionend', () => toast.remove());
@@ -657,9 +687,7 @@
         function switchTab(tabId) {
             activeTab = tabId;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            const activeSec = document.getElementById('content-' + tabId);
-            if (activeSec) activeSec.classList.remove('hidden');
-
+            document.getElementById('content-' + tabId).classList.remove('hidden');
             document.querySelectorAll('.nav-tab').forEach(el => {
                 el.className = "nav-tab flex items-center justify-center px-4 py-2.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-all text-slate-300 hover:text-white hover:bg-slate-800/50";
             });
@@ -677,8 +705,6 @@
         }
 
         function initApp() {
-            loadFromLocalStorage();
-
             const s1 = document.getElementById('form-student-select');
             const s2 = document.getElementById('report-student-select');
             if (s1 && s1.options.length <= 1) {
@@ -694,94 +720,43 @@
             const formDateInput = document.getElementById('form-date-input');
             if (formDateInput) {
                 formDateInput.value = new Date().toISOString().split('T')[0];
-                updateFormDay();
             }
+            updateFormDay();
             onFormSubjectChange();
 
-            // Pautan Web App Apps Script Centralized atau LocalStorage
-            const apiUrlEl = document.getElementById('gdrive-api-url');
-            if (SCRIPT_URL && SCRIPT_URL !== "PASTE_MY_APPS_SCRIPT_URL_HERE") {
-                savedApiUrl = SCRIPT_URL;
-                if (apiUrlEl) {
-                    apiUrlEl.value = SCRIPT_URL;
-                    apiUrlEl.disabled = true;
-                    apiUrlEl.classList.add('bg-slate-100', 'cursor-not-allowed', 'opacity-70');
-                }
-                const saveBtn = document.querySelector('button[onclick="saveApiUrl()"]');
-                if (saveBtn) {
-                    saveBtn.disabled = true;
-                    saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                }
-                const apiStatusMsg = document.getElementById('api-status-msg');
-                if (apiStatusMsg) {
-                    apiStatusMsg.innerHTML = '<span class="text-sky-400 flex items-center gap-1 font-bold">Penyambung Google Sheets Web App Aktif!</span>';
-                }
-                const statConnection = document.getElementById('stat-connection');
-                if (statConnection) {
-                    statConnection.className = "text-xs font-bold text-slate-700 mt-2 bg-slate-100 px-2.5 py-1 rounded border border-slate-200 inline-block";
-                    statConnection.textContent = "Google Sheets Aktif";
-                }
-            } else if (savedApiUrl) {
+            if (savedApiUrl) {
+                const apiUrlEl = document.getElementById('gdrive-api-url');
                 if (apiUrlEl) apiUrlEl.value = savedApiUrl;
                 const apiStatusMsg = document.getElementById('api-status-msg');
                 if (apiStatusMsg) {
-                    apiStatusMsg.innerHTML = '<span class="text-sky-400 flex items-center gap-1 font-bold">Penyambung Google Sheets Web App Aktif!</span>';
+                    apiStatusMsg.innerHTML = '<span class="text-sky-400 flex items-center gap-1 font-bold">Penyambung API Cloud Aktif! Fail disimpan di folder Murid > Bidang.</span>';
                 }
                 const statConnection = document.getElementById('stat-connection');
                 if (statConnection) {
                     statConnection.className = "text-xs font-bold text-slate-700 mt-2 bg-slate-100 px-2.5 py-1 rounded border border-slate-200 inline-block";
-                    statConnection.textContent = "Google Sheets Aktif";
+                    statConnection.textContent = "Penyambung Aktif";
                 }
             }
 
-            // Register File Upload Listener
             const fileInp = document.getElementById('form-file-input');
             if (fileInp) {
                 fileInp.addEventListener('change', function(e) {
                     if (e.target.files.length > 0) {
                         const file = e.target.files[0];
-                        
-                        // Periksa had saiz fail (had maks 5MB untuk mengelakkan lag muat naik awan)
-                        if (file.size > 5 * 1024 * 1024) {
-                            showToast('Fail terlalu besar! Sila pilih fail bukti di bawah 5MB.', 'error');
-                            e.target.value = "";
-                            return;
-                        }
-
                         selectedFileName = file.name;
                         selectedFileType = file.type;
-                        
                         const label = document.getElementById('form-file-label');
                         if (label) label.textContent = file.name;
-                        
                         const reader = new FileReader();
                         reader.onload = function(evt) {
-                            selectedFileBase64 = evt.target.result.split(',')[1];
-                            
-                            // Sembunyikan semua pratinjau terlebih dahulu
-                            const imgPrev = document.getElementById('image-upload-preview');
-                            const vidPrev = document.getElementById('video-upload-preview');
-                            const audPrev = document.getElementById('audio-upload-preview');
-                            if (imgPrev) imgPrev.classList.add('hidden');
-                            if (vidPrev) vidPrev.classList.add('hidden');
-                            if (audPrev) audPrev.classList.add('hidden');
-                            
                             if (file.type.startsWith('image/')) {
-                                if (imgPrev) {
-                                    imgPrev.src = evt.target.result;
-                                    imgPrev.classList.remove('hidden');
-                                }
-                            } else if (file.type.startsWith('video/')) {
-                                if (vidPrev) {
-                                    vidPrev.src = evt.target.result;
-                                    vidPrev.classList.remove('hidden');
-                                }
-                            } else if (file.type.startsWith('audio/')) {
-                                if (audPrev) {
-                                    audPrev.src = evt.target.result;
-                                    audPrev.classList.remove('hidden');
+                                const preview = document.getElementById('image-upload-preview');
+                                if (preview) {
+                                    preview.src = evt.target.result;
+                                    preview.classList.remove('hidden');
                                 }
                             }
+                            selectedFileBase64 = evt.target.result.split(',')[1];
                         };
                         reader.readAsDataURL(file);
                     }
@@ -805,10 +780,6 @@
         }
 
         function saveApiUrl() {
-            if (SCRIPT_URL && SCRIPT_URL !== "PASTE_MY_APPS_SCRIPT_URL_HERE") {
-                showToast('API Centralized sedang aktif dan dikunci.', 'error');
-                return;
-            }
             const urlInput = document.getElementById('gdrive-api-url');
             const url = urlInput ? urlInput.value.trim() : '';
             if (url) {
@@ -816,20 +787,20 @@
                 savedApiUrl = url;
                 const apiStatusMsg = document.getElementById('api-status-msg');
                 if (apiStatusMsg) {
-                    apiStatusMsg.innerHTML = '<span class="text-sky-500 flex items-center gap-1 font-bold">Penyambung Google Sheets Web App Aktif!</span>';
+                    apiStatusMsg.innerHTML = '<span class="text-sky-500 flex items-center gap-1 font-bold">API Web App Aktif! Susunan folder mengikut Murid & Bidang diselaraskan.</span>';
                 }
                 const statConnection = document.getElementById('stat-connection');
                 if (statConnection) {
                     statConnection.className = "text-xs font-bold text-slate-700 mt-2 bg-slate-100 px-2.5 py-1 rounded border border-slate-200 inline-block";
-                    statConnection.textContent = "Google Sheets Aktif";
+                    statConnection.textContent = "Penyambung Aktif";
                 }
-                showToast('Pautan Google Sheets Berjaya Disimpan!', 'success');
+                showToast('Pautan Web App Berjaya Disimpan!', 'success');
             } else {
                 localStorage.removeItem('gdrive_api_url');
                 savedApiUrl = '';
                 const apiStatusMsg = document.getElementById('api-status-msg');
                 if (apiStatusMsg) {
-                    apiStatusMsg.innerHTML = 'Status penyambung: Menjalankan mod draf simulasi penyimpanan.';
+                    apiStatusMsg.innerHTML = 'Status penyambung: Menjalankan mod draf simulasi folder 1wZf3M_Lpio100b1BW8M3...';
                 }
                 const statConnection = document.getElementById('stat-connection');
                 if (statConnection) {
@@ -912,31 +883,54 @@
             }
         }
 
+        async function uploadFileToGDrive(studentName, subjectCode) {
+            if (!savedApiUrl || !selectedFileBase64) return null;
+            try {
+                const subjectName = SUBJECT_NAMES[subjectCode] || subjectCode;
+                const payload = {
+                    base64: selectedFileBase64,
+                    contentType: selectedFileType,
+                    filename: selectedFileName,
+                    studentName: studentName,
+                    subject: subjectName
+                };
+                const response = await fetch(savedApiUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error("HTTP status " + response.status);
+                const resData = await response.json();
+                if (resData.status === "SUCCESS" || resData.status === "success") {
+                    return resData.url;
+                } else {
+                    throw new Error(resData.message || "Gagal muat naik.");
+                }
+            } catch (err) {
+                console.warn("Gdrive API Error sandbox warning:", err);
+                return null;
+            }
+        }
+
         async function handleSavePenilaian() {
             const studentSelect = document.getElementById('form-student-select');
-            const st = studentSelect ? studentSelect.value : "";
+            const st = studentSelect ? studentSelect.value : '';
             const subjectSelect = document.getElementById('form-subject-select');
             const sub = subjectSelect ? subjectSelect.value : 'BM';
             const componentSelect = document.getElementById('form-component-select');
             const cid = componentSelect ? componentSelect.value : '';
             const dateInput = document.getElementById('form-date-input');
-            const dt = dateInput ? dateInput.value : "";
-
-            // Pengesahan input lengkap
+            const dt = dateInput ? dateInput.value : '';
             if (!st || !cid || !dt) {
                 showToast('Gagal! Sila lengkapkan maklumat wajib (*)', 'error');
                 return;
             }
-
             const compDef = COMPONENTS[sub].find(c => c.id === cid);
             let data = {};
             if (compDef.type === 'Rekod Anekdot') {
                 const inpText = document.getElementById('form-input-text');
-                data.text = inpText ? inpText.value.trim() : "";
-                if (!data.text) {
-                    showToast('Gagal! Sila masukkan ulasan bertulis bagi komponen Rekod Anekdot.', 'error');
-                    return;
-                }
+                data.text = inpText ? inpText.value : '';
             }
             if (compDef.type === 'Senarai Semak') {
                 compDef.items.forEach((_, i) => {
@@ -947,146 +941,42 @@
             if (compDef.type === 'Skala Kadar') {
                 const rad = document.querySelector('input[name="skala"]:checked');
                 if (!rad) {
-                    showToast('Gagal! Sila pilih salah satu skala penilaian.', 'error');
+                    showToast('Sila tentukan pilihan skala kadar!', 'error');
                     return;
                 }
                 data.skala = rad.value;
             }
 
+            const finalDriveUrl = await uploadFileToGDrive(st, sub);
             const tpValEl = document.getElementById('form-tp-val');
             const tp = tpValEl ? parseInt(tpValEl.value) : 1;
 
-            // Loading Indicator - Nyahdayakan butang & tunjuk animasi bulatan berpusing
-            const submitBtn = document.getElementById('form-submit-btn');
-            const originalBtnHTML = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `
-                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span>Menyimpan...</span>
-            `;
-
-            // Eviden / Catatan yang diselaraskan
-            let ulasanEviden = "";
-            if (compDef.type === 'Rekod Anekdot') {
-                ulasanEviden = data.text;
-            } else if (compDef.type === 'Skala Kadar') {
-                ulasanEviden = `Skala Kadar: ${data.skala}`;
-            } else if (compDef.type === 'Senarai Semak') {
-                const checkedItems = [];
-                compDef.items.forEach((item, i) => {
-                    if (data[i]) checkedItems.push(item);
-                });
-                ulasanEviden = checkedItems.length > 0 ? "Berjaya: " + checkedItems.join(", ") : "Tiada dikuasai";
-            }
-
-            const recordId = Date.now().toString();
-            const timestamp = new Date().toISOString();
-
-            // Menyusun rekod mengikut murid & bidang komponen
-            const recordObject = {
-                id: recordId,
+            records = records.filter(r => !(r.studentName === st && r.componentId === cid));
+            records.push({
+                id: Date.now().toString(),
                 studentName: st,
-                nama: st,
                 subject: sub,
                 componentId: cid,
-                bidang: `${cid} - ${compDef.desc}`,
                 date: dt,
                 day: getDayName(dt),
-                evidenceName: selectedFileName || "",
-                evidenceType: selectedFileType || "",
-                evidenceBase64: selectedFileBase64 || "", // Simpan base64 dalam arkib peranti
+                evidenceName: selectedFileName || '',
+                evidenceUrl: finalDriveUrl || (selectedFileName ? TARGET_DRIVE_URL : ''),
                 data: data,
-                eviden: ulasanEviden,
-                tp: tp,
-                timestamp: timestamp
-            };
+                tp: tp
+            });
 
-            // Mengelakkan duplikasi murid & komponen bidang yang sama
-            records = records.filter(r => !(r.studentName === st && r.componentId === cid));
-            records.push(recordObject);
-
-            // Simpan ke localStorage secara berterusan (Persistent Storage) terlebih dahulu agar data dijamin selamat
-            saveToLocalStorage();
-
-            // Toast notifikasi disimpan secara lokal dipaparkan serta merta
-            showToast('Rekod berjaya disimpan secara tempatan (Lokal)!', 'success');
-
-            // Penghantaran ke Google Sheets dengan mekanisme Timeout (6 saat)
-            let targetUrl = (SCRIPT_URL && SCRIPT_URL !== "PASTE_MY_APPS_SCRIPT_URL_HERE") ? SCRIPT_URL : savedApiUrl;
-            if (targetUrl) {
-                // Bina AbortController untuk had pemasa 6 saat
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => {
-                    controller.abort();
-                }, 6000); 
-
-                try {
-                    const postData = {
-                        id: recordObject.id,
-                        nama: recordObject.studentName,
-                        bidang: recordObject.bidang,
-                        eviden: recordObject.eviden,
-                        tp: recordObject.tp,
-                        subject: recordObject.subject,
-                        tarikh: recordObject.date,
-                        hari: recordObject.day,
-                        komponen: recordObject.componentId,
-                        timestamp: recordObject.timestamp,
-                        fileName: recordObject.evidenceName,
-                        fileType: recordObject.evidenceType,
-                        fileData: recordObject.evidenceBase64
-                    };
-
-                    const response = await fetch(targetUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(postData),
-                        signal: controller.signal
-                    });
-                    
-                    clearTimeout(timeoutId);
-                    showToast('Selesai! Data diselaraskan ke awan Google Sheets.', 'success');
-                } catch (cloudError) {
-                    clearTimeout(timeoutId);
-                    console.error("Fetch Google Sheets Error/Timeout:", cloudError);
-                    if (cloudError.name === 'AbortError') {
-                        showToast('Tamat Had! Pelayan Google lambat bertindak balas, namun rekod anda tetap disimpan selamat secara lokal.', 'error');
-                    } else {
-                        showToast('Gagal menyambung ke Google Sheets. Rekod dikekalkan secara offline.', 'error');
-                    }
-                }
-            }
-
-            // Kembalikan rupa butang asal
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHTML;
-
-            // Reset ruangan borang dan pratinjau media
-            if (componentSelect) componentSelect.value = "";
+            showToast('Rekod Pentaksiran Berjaya Disimpan!', 'success');
+            safeSetText('log-count-badge', records.length);
+            if (componentSelect) componentSelect.value = '';
+            const fileInput = document.getElementById('form-file-input');
+            if (fileInput) fileInput.value = '';
+            safeSetText('form-file-label', "Klik untuk menetapkan fail lokal");
+            const preview = document.getElementById('image-upload-preview');
+            if (preview) preview.classList.add('hidden');
             const container = document.getElementById('dynamic-inputs-container');
             if (container) container.classList.add('hidden');
-            
-            const fileInput = document.getElementById('form-file-input');
-            if (fileInput) fileInput.value = "";
-            safeSetText('form-file-label', "Klik untuk memilih fail bukti");
-            
-            const imgPrev = document.getElementById('image-upload-preview');
-            const vidPrev = document.getElementById('video-upload-preview');
-            const audPrev = document.getElementById('audio-upload-preview');
-            if (imgPrev) imgPrev.classList.add('hidden');
-            if (vidPrev) vidPrev.classList.add('hidden');
-            if (audPrev) audPrev.classList.add('hidden');
-            
             selectedFileBase64 = '';
             selectedFileName = '';
-            selectedFileType = '';
-
             onFormStudentChange();
             renderDashboard();
             renderLogTable();
@@ -1099,7 +989,7 @@
             });
             const activeBtn = document.getElementById('dash-btn-' + sub.toLowerCase());
             if (activeBtn) {
-                activeBtn.className = "px-3.5 py-1.5 text-[11px] font-extrabold transition-all bg-[#0B1528] text-white shadow-sm rounded-lg";
+                activeBtn.className = "px-3.5 py-1.5 text-[11px] font-extrabold rounded-lg transition-all bg-[#0B1528] text-white shadow-sm";
             }
             renderDashboard();
         }
@@ -1160,20 +1050,20 @@
                 const subs = dashboardBidangFilter === 'ALL' ? Object.keys(COMPONENTS) : [dashboardBidangFilter];
                 subs.forEach(s => {
                     let html = `<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm print-card-break">
-                    <h3 class="font-bold text-xs uppercase tracking-wider mb-4 text-slate-700 flex items-center gap-1.5"><i data-lucide="bookmark" class="w-4 h-4 text-slate-400"></i>Bidang Pentaksiran: ${s} - ${SUBJECT_NAMES[s]}</h3>
-                    <div class="grid grid-cols-3 gap-4">`;
+                        <h3 class="font-bold text-xs uppercase tracking-wider mb-4 text-slate-700 flex items-center gap-1.5"><i data-lucide="bookmark" class="w-4 h-4 text-slate-400"></i>Bidang Pentaksiran: ${s} - ${SUBJECT_NAMES[s]}</h3>
+                        <div class="grid grid-cols-3 gap-4">`;
                     [1, 2, 3].forEach(tp => {
                         const arr = groups[s][tp];
-                        const pct = Math.round((arr.length / STUDENTS.length) * 100);
+                        const pct = Math.round((arr.length / 25) * 100);
                         const colCode = tp === 1 ? 'bg-rose-500' : (tp === 2 ? 'bg-amber-500' : 'bg-emerald-500');
                         const badgeStyle = tp === 1 ? 'bg-rose-100 text-rose-800' : (tp === 2 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
                         html += `<div onclick='openStudentTPModal("${s}", ${tp}, ${JSON.stringify(arr).replace(/"/g, "&quot;")})' class="bg-slate-50 border border-slate-200 p-4 rounded-lg cursor-pointer hover:bg-slate-100/50 transition-all text-left">
-                        <span class="${badgeStyle} px-2 py-0.5 rounded text-[9px] font-bold">TP ${tp}</span>
-                        <div class="mt-2 text-xl font-bold text-slate-900">${arr.length} <span class="text-[10px] text-slate-400">Murid</span></div>
-                        <div class="w-full bg-slate-200 h-1 rounded-full mt-3 overflow-hidden"><div class="${colCode} h-full" style="width:${pct}%"></div></div>
+                            <span class="${badgeStyle} px-2 py-0.5 rounded text-[9px] font-bold">TP ${tp}</span>
+                            <div class="mt-2 text-xl font-bold text-slate-900">${arr.length} <span class="text-[10px] text-slate-400">Murid</span></div>
+                            <div class="w-full bg-slate-200 h-1 rounded-full mt-3 overflow-hidden"><div class="${colCode} h-full" style="width:${pct}%"></div></div>
                         </div>`;
                     });
-                    html += '</div></div>';
+                    html += `</div></div>`;
                     cont.innerHTML += html;
                 });
                 lucide.createIcons();
@@ -1186,7 +1076,7 @@
             const countTitle = document.getElementById('modal-student-count-title');
             const listContainer = document.getElementById('modal-student-list');
             if (modalSub) modalSub.textContent = `Bidang: ${sub} (${SUBJECT_NAMES[sub] || 'Umum'})`;
-            if (modalLbl) modalLbl.textContent = `Tahap Penguasaan TP ${tp}`;
+            if (modalLbl) modalLbl.textContent = `TP ${tp}`;
             if (countTitle) countTitle.textContent = `Senarai Murid (${arr.length})`;
             if (listContainer) {
                 listContainer.innerHTML = arr.map((x, i) => `<li class="p-2.5 border rounded bg-slate-50 text-xs font-medium text-slate-800 flex items-center gap-2"><span class="w-4 h-4 bg-[#0B1528] text-white rounded-full flex items-center justify-center text-[8px] font-bold">${i+1}</span>${x}</li>`).join('');
@@ -1212,54 +1102,28 @@
                 }
                 if (emptyState) emptyState.classList.add('hidden');
                 filt.forEach(r => {
-                    let det = r.eviden || r.data.text || r.data.skala || "Penilaian Selesai";
-                    
-                    // Pautan muat turun fail bukti daripada base64 lokal
-                    let linkHTML = '';
-                    if (r.evidenceName && r.evidenceBase64) {
-                        linkHTML = `<br><a href="data:${r.evidenceType};base64,${r.evidenceBase64}" download="${r.evidenceName}" class="text-blue-600 text-[10px] hover:underline flex items-center gap-1 mt-1 font-bold max-w-[150px] truncate"><i data-lucide="download" class="w-3 h-3 text-slate-500"></i> ${r.evidenceName}</a>`;
-                    }
-                    
+                    let det = r.data.text || r.data.skala || "Semakan: " + Object.values(r.data).filter(Boolean).length;
+                    let linkHTML = r.evidenceName ? `<a href="${r.evidenceUrl}" target="_blank" class="text-blue-600 text-[10px] hover:underline flex items-center gap-1 mt-1 font-bold max-w-[150px] truncate"><i data-lucide="external-link" class="w-3 h-3 text-slate-500"></i> ${r.evidenceName}</a>` : '';
                     const tpStyle = r.tp === 1 ? 'bg-rose-600' : (r.tp === 2 ? 'bg-amber-500' : 'bg-emerald-600');
                     tbody.innerHTML += `<tr class="hover:bg-slate-50/50 text-xs">
-                    <td class="p-4 font-semibold text-slate-500">${r.date}<br><span class="text-[9px] font-medium text-slate-400">${r.day}</span></td>
-                    <td class="p-4 font-bold text-slate-900 max-w-[180px] truncate">${r.studentName}</td>
-                    <td class="p-4"><span class="bg-slate-100 border border-slate-200 text-slate-850 px-2.5 py-1 rounded font-bold text-[10px] uppercase">${r.componentId}</span>${linkHTML}</td>
-                    <td class="p-4 text-slate-600 max-w-[185px] truncate font-medium">${det}</td>
-                    <td class="p-4 text-center"><span class="${tpStyle} text-white px-2 py-0.5 rounded font-bold text-[10px]">TP ${r.tp}</span></td>
-                    <td class="p-4 text-right no-print"><button onclick="deleteRecord('${r.id}')" class="text-rose-600 font-bold hover:underline">Padam</button></td>
+                        <td class="p-4 font-semibold text-slate-500">${r.date}<br><span class="text-[9px] font-medium text-slate-400">${r.day}</span></td>
+                        <td class="p-4 font-bold text-slate-900 max-w-[180px] truncate">${r.studentName}</td>
+                        <td class="p-4"><span class="bg-slate-100 border border-slate-200 text-slate-850 px-2.5 py-1 rounded font-bold text-[10px] uppercase">${r.componentId}</span>${linkHTML}</td>
+                        <td class="p-4 text-slate-600 max-w-[185px] truncate font-medium">${det}</td>
+                        <td class="p-4 text-center"><span class="${tpStyle} text-white px-2 py-0.5 rounded font-bold text-[10px]">TP ${r.tp}</span></td>
+                        <td class="p-4 text-right no-print"><button onclick="deleteRecord('${r.id}')" class="text-rose-600 font-bold hover:underline">Padam</button></td>
                     </tr>`;
                 });
                 lucide.createIcons();
             }
         }
 
-        async function deleteRecord(id) {
-            if (confirm("Adakah anda pasti mahu memadam rekod ini? Rekod akan dipadam dari peranti DAN Google Sheet.")) {
-                // Padam dari localStorage dulu
-                records = records.filter(r => r.id !== id);
-                saveToLocalStorage();
-                renderLogTable();
-                renderDashboard();
-                showToast('Rekod dipadam dari peranti. Sedang memadam dari Google Sheet...', 'success');
-
-                // Hantar arahan padam ke Google Sheet
-                const targetUrl = SCRIPT_URL;
-                if (targetUrl && targetUrl !== "PASTE_MY_APPS_SCRIPT_URL_HERE") {
-                    try {
-                        await fetch(targetUrl, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ action: 'delete', id: id })
-                        });
-                        showToast('Rekod berjaya dipadam dari Google Sheet!', 'success');
-                    } catch (err) {
-                        console.error("Gagal padam dari Google Sheet:", err);
-                        showToast('Rekod dipadam dari peranti, tetapi gagal padam dari Google Sheet.', 'error');
-                    }
-                }
-            }
+        function deleteRecord(id) {
+            records = records.filter(r => r.id !== id);
+            safeSetText('log-count-badge', records.length);
+            renderLogTable();
+            renderDashboard();
+            showToast('Rekod Berjaya Dipadam!', 'success');
         }
 
         function renderIndividualCertificate() {
@@ -1280,32 +1144,24 @@
                         badgeColor = avg === 1 ? 'text-rose-600' : (avg === 2 ? 'text-amber-500' : 'text-emerald-600');
                     }
                     grid.innerHTML += `<div class="bg-slate-50 p-4 rounded border text-left">
-                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">${s} - ${SUBJECT_NAMES[s]}</p>
-                    <div class="text-base font-bold ${badgeColor} mt-1">${badgeText}</div>
-                    <p class="text-[9px] text-slate-500 font-bold mt-1">${subR.length}/${COMPONENTS[s].length} Dinilai</p>
+                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">${s} - ${SUBJECT_NAMES[s]}</p>
+                        <div class="text-base font-bold ${badgeColor} mt-1">${badgeText}</div>
+                        <p class="text-[9px] text-slate-500 font-bold mt-1">${subR.length}/${COMPONENTS[s].length} Dinilai</p>
                     </div>`;
                 });
             }
+
             let detList = document.getElementById('cert-detailed-records');
             if (detList) {
                 detList.innerHTML = '';
                 const allR = records.filter(r => r.studentName === st);
-                if (allR.length === 0) {
-                    detList.innerHTML = `<p class="text-xs text-slate-400 py-4 italic text-center">Tiada rekod penilaian dijumpai bagi murid ini.</p>`;
-                    return;
-                }
                 allR.forEach(r => {
-                    let det = r.eviden || r.data.text || r.data.skala || "Penilaian Selesai";
-                    
-                    let linkHTML = '';
-                    if (r.evidenceName && r.evidenceBase64) {
-                        linkHTML = `<br><a href="data:${r.evidenceType};base64,${r.evidenceBase64}" download="${r.evidenceName}" class="text-[10px] text-blue-600 font-bold hover:underline flex items-center gap-1 mt-1"><i data-lucide="download" class="w-3 h-3 text-slate-500"></i> Fail Bukti: ${r.evidenceName}</a>`;
-                    }
-                    
+                    let det = r.data.text || r.data.skala || "Semakan: " + Object.values(r.data).filter(Boolean).length;
+                    let linkHTML = r.evidenceName ? `<a href="${r.evidenceUrl}" target="_blank" class="text-[10px] text-blue-600 font-bold hover:underline flex items-center gap-1 mt-1"><i data-lucide="external-link" class="w-3 h-3"></i> GDrive: ${r.evidenceName}</a>` : '';
                     const tpBadgeColor = r.tp === 1 ? 'bg-rose-50 text-rose-800 border-rose-100' : (r.tp === 2 ? 'bg-amber-50 text-amber-800 border-amber-100' : 'bg-emerald-50 text-emerald-800 border-emerald-100');
                     detList.innerHTML += `<div class="py-4 flex justify-between items-start text-xs border-b border-slate-100 gap-4">
-                    <div><span class="font-bold text-slate-900 mr-2">[${r.componentId}]</span><span class="text-slate-600 font-medium">${det}</span>${linkHTML}</div>
-                    <div class="${tpBadgeColor} px-2 py-0.5 rounded border font-bold text-[10px] shrink-0">TP ${r.tp}</div>
+                        <div><span class="font-bold text-slate-900 mr-2">[${r.componentId}]</span><span class="text-slate-600 font-medium">${det}</span>${linkHTML}</div>
+                        <div class="${tpBadgeColor} px-2 py-0.5 rounded border font-bold text-[10px] shrink-0">TP ${r.tp}</div>
                     </div>`;
                 });
                 lucide.createIcons();
@@ -1313,17 +1169,8 @@
         }
 
         function openCSVExportModal() {
-            const head = ['ID', 'Nama', 'Bidang', 'Komponen', 'Tarikh', 'TP', 'Eviden', 'Nama Fail Bukti'].join(',');
-            const rows = records.map(r => [
-                r.id, 
-                `"${r.studentName}"`, 
-                r.subject, 
-                r.componentId, 
-                r.date, 
-                r.tp, 
-                `"${(r.eviden || '').replace(/"/g, '""')}"`,
-                `"${r.evidenceName || ''}"`
-            ].join(','));
+            const head = ['ID', 'Nama', 'Bidang', 'Komponen', 'Tarikh', 'Evidens', 'Drive URL', 'TP', 'Data'].join(',');
+            const rows = records.map(r => [r.id, `"${r.studentName}"`, r.subject, r.componentId, r.date, `"${r.evidenceName || ''}"`, `"${r.evidenceUrl || ''}"`, r.tp, `"${JSON.stringify(r.data).replace(/"/g, '')}"`].join(','));
             const csv = [head, ...rows].join('\n');
             const textPath = document.getElementById('csv-raw-textarea');
             if (textPath) textPath.value = csv;
@@ -1371,7 +1218,7 @@
         function executeTabPrint() {
             closePrintWizard();
             let printHTML = '';
-            let docTitle = 'Laporan Pentaksiran';
+            let docTitle = '';
             if (currentPrintTarget === 'dashboard') {
                 docTitle = 'Analisis Laporan Tahap Penguasaan Prasekolah Pintar 2026';
                 let chartImgHTML = '';
@@ -1393,10 +1240,11 @@
                 });
                 let sumTp = records.reduce((acc, r) => acc + r.tp, 0);
                 let avgTpVal = totalR > 0 ? (sumTp / totalR).toFixed(1) : '0';
+
                 printHTML = `
                 <div class="text-center space-y-4 pb-6 mb-8 border-b-2 border-slate-900">
                     <h1 class="text-2xl font-extrabold tracking-tight text-slate-950 uppercase">LAPORAN PRESTASI PRASEKOLAH AM (SUMARI)</h1>
-                    <p class="text-xs font-bold text-slate-500 uppercase tracking-widest font-black">ANALISIS TAHAP PENGUASAAN MURID PRASEKOLAH &bull; PRASEKOLAH PINTAR</p>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-widest font-black tracking-widest">ANALISIS TAHAP PENGUASAAN MURID PRASEKOLAH &bull; PRASEKOLAH PINTAR</p>
                 </div>
                 <div class="grid grid-cols-2 gap-4 bg-slate-50 p-5 rounded-xl border border-slate-200 mb-6 text-xs">
                     <div><strong>KUMPULAN / KELAS:</strong> Prasekolah Pintar</div>
@@ -1443,6 +1291,7 @@
                     return;
                 }
             }
+
             try {
                 const printWindow = window.open('', '_blank');
                 if (!printWindow) {
@@ -1459,8 +1308,15 @@
                     <script src="https://unpkg.com/lucide@latest"><\/script>
                     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
                     <style>
-                        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: white !important; color: black !important; padding: 30px; }
-                        @media print { .no-print { display: none !important; } }
+                        body {
+                            font-family: 'Plus Jakarta Sans', sans-serif;
+                            background-color: white !important;
+                            color: black !important;
+                            padding: 30px;
+                        }
+                        @media print {
+                            .no-print { display: none !important; }
+                        }
                     </style>
                 </head>
                 <body>
@@ -1469,8 +1325,10 @@
                         ${printHTML}
                     </div>
                     <script>
-                        lucide.createIcons();
                         setTimeout(() => {
+                            if (typeof lucide !== 'undefined') {
+                                lucide.createIcons();
+                            }
                             window.print();
                         }, 500);
                     <\/script>
@@ -1484,44 +1342,6 @@
         }
 
         window.onload = initApp;
-
-        // ── Google Sites iframe: hantar ketinggian halaman supaya iframe auto-resize ──
-        function reportHeight() {
-            const h = document.body.scrollHeight;
-            try {
-                window.parent.postMessage({ type: 'setHeight', height: h }, '*');
-            } catch(e) {}
-        }
-        // Lapor ketinggian semasa muat, dan setiap kali kandungan berubah
-        window.addEventListener('load', reportHeight);
-        window.addEventListener('resize', reportHeight);
-        const _origSwitchTab = switchTab;
-        // Override switchTab supaya lapor ketinggian setiap kali tab bertukar
-        function switchTab(tabId) {
-            _origSwitchTab(tabId);
-            setTimeout(reportHeight, 300);
-        }
-
-        // ── Fallback: jika localStorage disekat (iframe sandboxed) guna memori sahaja ──
-        (function() {
-            try {
-                localStorage.setItem('_test', '1');
-                localStorage.removeItem('_test');
-            } catch(e) {
-                // localStorage disekat — guna objek dalam memori sebagai ganti
-                const _mem = {};
-                Object.defineProperty(window, 'localStorage', {
-                    value: {
-                        getItem: k => _mem[k] !== undefined ? _mem[k] : null,
-                        setItem: (k, v) => { _mem[k] = String(v); },
-                        removeItem: k => { delete _mem[k]; },
-                        clear: () => { Object.keys(_mem).forEach(k => delete _mem[k]); }
-                    },
-                    writable: false
-                });
-                console.warn('localStorage disekat dalam iframe. Menggunakan storan memori sementara.');
-            }
-        })();
     </script>
 </body>
 </html>
